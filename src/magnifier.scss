@@ -1,0 +1,45 @@
+button {
+  position: fixed;
+  z-index: 5;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  right: 24px;
+  width: clamp(24px, calc(var(--player-width) * .23), 35px);
+  &::before { content: ''; position: absolute; inset: -8px -10px; }
+  padding: 0;
+  aspect-ratio: 694 / 1074;
+  background: transparent url('../assets/scenes/zoom-plus.png') center / contain no-repeat;
+  &[aria-pressed="true"] { background-image: url('../assets/scenes/zoom-moins.png'); }
+  border: none;
+  cursor: pointer;
+  transition: transform .2s;
+  &:hover { transform: scale(1.06); }
+}
+.surface {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  cursor: none;
+  touch-action: none;
+  overflow: hidden;
+}
+.glass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1;
+  pointer-events: none;
+  // Cercle de 526 px dans le PNG transparent de 694 × 1074.
+  &::after {
+    content: '';
+    position: absolute;
+    width: 131.94%;
+    aspect-ratio: 694 / 1074;
+    background: url('../assets/scenes/zoom.png') center / contain no-repeat;
+  }
+}
+.lens {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+}

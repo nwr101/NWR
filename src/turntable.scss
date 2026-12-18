@@ -1,0 +1,51 @@
+@use 'sass:math';
+:host {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: var(--player-width);
+  z-index: 4;
+}
+button {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1105 / 1183;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .8s, transform .25s;
+  &.ready { visibility: visible; opacity: 1; }
+  @media (hover: hover) { &:hover { transform: scale(1.05); } }
+}
+img {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+// Repères de CD4 conservés sur la base prolongée de 120 px.
+@mixin layer($z, $x, $y, $width) {
+  z-index: $z;
+  left: math.percentage(math.div($x, 1105));
+  top: math.percentage(math.div($y, 1183));
+  width: math.percentage(math.div($width, 1105));
+}
+.base { @include layer(1, 59, 0, 1046); }
+.record {
+  @include layer(2, 0, 67, 885);
+  transform-origin: math.percentage(math.div(448.5, 885)) math.percentage(math.div(442, 867));
+  animation: spin 4s linear infinite;
+  animation-play-state: paused;
+}
+.playing .record { animation-play-state: running; }
+.arm { @include layer(3, 604, 66, 393); }
+.control {
+  @include layer(4, 620, 954, 402);
+  pointer-events: auto;
+}
+button:active .control { transform: translateY(5%); }
+@keyframes spin { to { transform: rotate(1turn); } }
